@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.10.0](https://github.com/IT4Change/dornsloops/compare/1.9.0...1.10.0) (2026-11-30)
+
+
+### Features
+
+* **content:** add loop 7223047 "Stop waiting" ([#73](https://github.com/IT4Change/dornsloops/issues/73)) ([6d465e6](https://github.com/IT4Change/dornsloops/commit/6d465e6c6a81260a5ae6ac40ec3481246891f915))
+
+
+### Build System & Dependencies
+
+* **deps-dev:** bump eslint-config-it4c from 0.14.1 to 0.15.0 ([#71](https://github.com/IT4Change/dornsloops/issues/71)) ([445da74](https://github.com/IT4Change/dornsloops/commit/445da748ee72cf1064b324219f0308019ce281d5))
+* **deps-dev:** bump the vitest group across 1 directory with 2 updates ([#69](https://github.com/IT4Change/dornsloops/issues/69)) ([44a198d](https://github.com/IT4Change/dornsloops/commit/44a198d2beba89b46c6840ec16b9367743834c68))
+* **deps:** bump actions/create-github-app-token from 3.3.0 to 3.4.0 ([#66](https://github.com/IT4Change/dornsloops/issues/66)) ([18e4dd6](https://github.com/IT4Change/dornsloops/commit/18e4dd66862b220d9dcd6fdd36ac30f0c0b57ac8))
+* **deps:** bump amannn/action-semantic-pull-request from 6.1.2 to 6.1.4 ([#67](https://github.com/IT4Change/dornsloops/issues/67)) ([d9cf7bb](https://github.com/IT4Change/dornsloops/commit/d9cf7bb7f5944cf42f8b1d61149b2096645f4f8e))
+* **deps:** bump nuxt from 4.6.4 to 4.7.0 in the nuxt group across 1 directory ([#68](https://github.com/IT4Change/dornsloops/issues/68)) ([97d3947](https://github.com/IT4Change/dornsloops/commit/97d39474523e02189559dfc09d788544cf21250b))
+
 ## [1.9.0](https://github.com/IT4Change/dornsloops/compare/1.8.0...1.9.0) (2026-11-26)
 
 
