@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.0](https://github.com/IT4Change/dornsloops/compare/1.10.0...1.11.0) (2026-12-03)
+
+
+### Features
+
+* **content:** add loop 4502524 "geschmeidig wie fick" ([#74](https://github.com/IT4Change/dornsloops/issues/74)) ([55cf8e5](https://github.com/IT4Change/dornsloops/commit/55cf8e578462d4b9be53a67ad4b48a97e26dbd7d))
+
 ## [1.10.0](https://github.com/IT4Change/dornsloops/compare/1.9.0...1.10.0) (2026-11-30)
 
 
