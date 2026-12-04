@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.0](https://github.com/IT4Change/dornsloops/compare/1.11.0...1.12.0) (2026-12-04)
+
+
+### Features
+
+* **content:** add loop 6498274 "Kartellwave" ([#78](https://github.com/IT4Change/dornsloops/issues/78)) ([dfea2c9](https://github.com/IT4Change/dornsloops/commit/dfea2c9e336740eaf42468374be434715ce32a55))
+
 ## [1.11.0](https://github.com/IT4Change/dornsloops/compare/1.10.0...1.11.0) (2026-12-03)
 
 
