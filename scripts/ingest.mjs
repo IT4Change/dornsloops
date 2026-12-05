@@ -33,7 +33,7 @@ import {
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const DATA_FILE = join(ROOT, 'content', 'loops.json')
 const MEDIA_DIR = join(ROOT, 'public', 'loops')
-const TMP_DIR = join(ROOT, 'node_modules', '.cache', 'dornsloops')
+const TMP_DIR = join(ROOT, 'node_modules', '.cache', 'dornhoeschen')
 
 const USAGE = `Usage: npm run add -- <url|id>... [options]
 
@@ -127,7 +127,7 @@ async function writeLoops(loops) {
 }
 
 async function download(url, target) {
-  const res = await fetch(url, { headers: { 'User-Agent': 'dornsloops-ingest/1.0' } })
+  const res = await fetch(url, { headers: { 'User-Agent': 'dornhoeschen-ingest/1.0' } })
   if (!res.ok) {
     throw new Error(`GET ${url} responded ${res.status}`)
   }

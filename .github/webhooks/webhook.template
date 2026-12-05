@@ -1,7 +1,7 @@
 #!/sbin/openrc-run
 
 name="webhook"
-description="GitHub webhook listener that deploys dornsloops"
+description="GitHub webhook listener that deploys dornhoeschen.de"
 
 command="/usr/bin/webhook"
 # -ip binds to loopback only: nginx is the only thing that should reach it.

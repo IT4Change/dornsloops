@@ -3,7 +3,7 @@ import loopsData from '~~/content/loops.json'
 
 import type { Loop } from '~/types/loop'
 
-const STORAGE_KEY = 'dornsloops:prefs'
+const STORAGE_KEY = 'dornhoeschen:prefs'
 
 /**
  * Tags that describe the medium, the provenance or the post's rating rather than the loop.

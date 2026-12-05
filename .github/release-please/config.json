@@ -3,7 +3,7 @@
   "packages": {
     ".": {
       "release-type": "node",
-      "package-name": "dornsloops",
+      "package-name": "dornhoeschen.de",
       "changelog-path": "CHANGELOG.md"
     }
   },

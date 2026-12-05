@@ -1,5 +1,5 @@
 {
-  "name": "dornsloops",
+  "name": "dornhoeschen.de",
   "version": "1.12.0",
   "description": "A wall of short video loops, self-hosted with a credit to every source.",
   "private": true,
@@ -20,7 +20,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/IT4Change/dornsloops.git"
+    "url": "git+https://github.com/ulfgebhardt/dornhoeschen.de.git"
   },
   "keywords": [
     "loops",
@@ -28,9 +28,9 @@
     "nuxt"
   ],
   "bugs": {
-    "url": "https://github.com/IT4Change/dornsloops/issues"
+    "url": "https://github.com/ulfgebhardt/dornhoeschen.de/issues"
   },
-  "homepage": "https://github.com/IT4Change/dornsloops#readme",
+  "homepage": "https://github.com/ulfgebhardt/dornhoeschen.de#readme",
   "dependencies": {
     "nuxt": "^4.7.1",
     "vue": "^3.5.45",

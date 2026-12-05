@@ -22,7 +22,7 @@ describe('the wall', () => {
   it('counts the loops and the time they add up to', async () => {
     const wrapper = await mountWall()
 
-    expect(wrapper.get('.header__title').text()).toBe('dornsloops')
+    expect(wrapper.get('.header__title').text()).toBe('dornhoeschen.de')
     expect(wrapper.get('.header__subtitle').text()).toBe('5 Loops · 4 min')
   })
 

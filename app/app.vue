@@ -3,7 +3,7 @@
   // here for the browser tab only.
   useHead({
     titleTemplate: (title) =>
-      title && title !== 'dornsloops' ? `${title} · dornsloops` : 'dornsloops',
+      title && title !== 'dornhoeschen.de' ? `${title} · dornhoeschen.de` : 'dornhoeschen.de',
   })
 
   // Shows which release is live, so a deploy can be checked from the page itself.

@@ -80,7 +80,7 @@ test.describe('the link preview', () => {
   test('stands for the wall itself on the front page', async ({ request, baseURL }) => {
     const html = await (await request.get('/')).text()
 
-    expect(meta(html, 'og:title')).toBe('dornsloops')
+    expect(meta(html, 'og:title')).toBe('dornhoeschen.de')
     expect(meta(html, 'og:url')).toBe(`${String(baseURL)}/`)
     expect(meta(html, 'og:type')).toBe('website')
   })
@@ -100,12 +100,12 @@ test.describe('the browser tab', () => {
   test('carries the site name behind the loop’s own title', async ({ page }) => {
     await page.goto(loopPath)
 
-    await expect(page).toHaveTitle(`${SECOND.title} · dornsloops`)
+    await expect(page).toHaveTitle(`${SECOND.title} · dornhoeschen.de`)
   })
 
   test('says the site name alone on the wall, not twice', async ({ page }) => {
     await page.goto('/')
 
-    await expect(page).toHaveTitle('dornsloops')
+    await expect(page).toHaveTitle('dornhoeschen.de')
   })
 })

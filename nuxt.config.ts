@@ -32,7 +32,7 @@ export default defineNuxtConfig({
       version,
       // The GitHub release of that version, with its changelog. release-please tags without
       // a `v` prefix, see `.github/release-please/config.json`.
-      releaseUrl: `https://github.com/IT4Change/dornsloops/releases/tag/${version}`,
+      releaseUrl: `https://github.com/ulfgebhardt/dornhoeschen.de/releases/tag/${version}`,
     },
   },
 
@@ -52,7 +52,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'de' },
       // titleTemplate lives in app.vue — a function here would be dropped when
       // the config is serialised.
-      title: 'dornsloops',
+      title: 'dornhoeschen.de',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
