@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 import { openLoop, waitForHydration } from './helpers'
-import { FIRST, LAST, LONGEST, LOOPS, MIXED, SECOND } from './loops'
+import { FIRST, LAST, LONGEST, LOOPS, MIXED, SECOND, TALLEST, WIDEST } from './loops'
 
 const detail = (id: number) => `/loop/${String(id)}`
 
@@ -36,6 +36,23 @@ test.describe('a loop page', () => {
     await page.goto(detail(SECOND.id))
 
     await expect(page.locator('.detail__position')).toHaveText(`2 / ${String(LOOPS.length)}`)
+  })
+
+  test('keeps its navigation in place whatever shape the video has', async ({ page }) => {
+    test.skip(TALLEST.id === WIDEST.id, 'every loop on the wall has the same shape')
+
+    /** Where each control of the header sits — the thing a thumb or a cursor relies on. */
+    async function controls(id: number) {
+      await page.goto(detail(id))
+      return page.locator('.detail__nav a').evaluateAll((links) =>
+        links.map((link) => {
+          const box = link.getBoundingClientRect()
+          return { x: Math.round(box.x), y: Math.round(box.y), width: Math.round(box.width) }
+        }),
+      )
+    }
+
+    expect(await controls(TALLEST.id)).toStrictEqual(await controls(WIDEST.id))
   })
 })
 
