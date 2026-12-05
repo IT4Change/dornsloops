@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.12.1](https://github.com/IT4Change/dornsloops/compare/1.12.0...1.12.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **app:** keep the loop navigation in place for every video shape ([#85](https://github.com/IT4Change/dornsloops/issues/85)) ([7a6e20a](https://github.com/IT4Change/dornsloops/commit/7a6e20aa637dff38e22a5c32ffbdc518146dfc73))
+
+
+### Build System & Dependencies
+
+* **deps-dev:** bump @playwright/test from 1.65.1 to 1.65.2 ([#83](https://github.com/IT4Change/dornsloops/issues/83)) ([97efb9e](https://github.com/IT4Change/dornsloops/commit/97efb9e6000521509b95ac0377f678efd5406433))
+* **deps-dev:** bump eslint from 10.15.0 to 10.16.0 ([#81](https://github.com/IT4Change/dornsloops/issues/81)) ([d91c9dc](https://github.com/IT4Change/dornsloops/commit/d91c9dc08fa9001dd9b87144a4ff768e3ccf0d10))
+* **deps:** bump nuxt from 4.7.0 to 4.7.1 in the nuxt group across 1 directory ([#80](https://github.com/IT4Change/dornsloops/issues/80)) ([080aefe](https://github.com/IT4Change/dornsloops/commit/080aefe18cd120cf170ab463e673a0caa2cea25b))
+
 ## [1.12.0](https://github.com/IT4Change/dornsloops/compare/1.11.0...1.12.0) (2026-12-04)
 
 
