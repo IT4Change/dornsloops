@@ -41,3 +41,14 @@ export const MIXED = LOOPS.filter((loop) => loop.audioFix)
 export const LONGEST = LOOPS.reduce((longest, loop) =>
   loop.duration > longest.duration ? loop : longest,
 )
+
+/**
+ * The most upright and the widest loop on the wall. The page has to look the same around
+ * both — whatever shape the video in the middle has.
+ */
+export const TALLEST = LOOPS.reduce((tallest, loop) =>
+  loop.height / loop.width > tallest.height / tallest.width ? loop : tallest,
+)
+export const WIDEST = LOOPS.reduce((widest, loop) =>
+  loop.width / loop.height > widest.width / widest.height ? loop : widest,
+)

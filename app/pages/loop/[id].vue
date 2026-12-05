@@ -198,16 +198,22 @@
 
 <style scoped>
   .detail {
+    /* \`.app\` is a flex column, where auto margins cancel the stretch: without an explicit
+       width the article shrinks to its content — the video's own size — and the
+       navigation above it moves from loop to loop. */
+    width: 100%;
     max-width: 1100px;
     margin: 0 auto;
     padding: 1.25rem;
   }
 
+  /* Three tracks rather than \`space-between\`, so the counter stays centred whatever
+     width the buttons on either side happen to have. */
   .detail__nav {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     gap: 0.75rem;
     align-items: center;
-    justify-content: space-between;
     margin-bottom: 1rem;
   }
 
@@ -221,7 +227,12 @@
     font-size: 0.85rem;
   }
 
+  .detail__nav > :first-child {
+    justify-self: start;
+  }
+
   .detail__steps {
+    justify-self: end;
     display: flex;
     gap: 0.4rem;
   }
