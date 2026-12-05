@@ -10,14 +10,14 @@
 
   useSeoMeta({
     description: summary,
-    ogTitle: 'dornsloops',
+    ogTitle: 'dornhoeschen.de',
     ogDescription: summary,
     ogType: 'website',
     ogUrl: () => absolute('/'),
     // The newest loop's poster stands in for the wall.
     ogImage: () => absolute(allLoops[0]?.poster ?? ''),
     twitterCard: 'summary_large_image',
-    twitterTitle: 'dornsloops',
+    twitterTitle: 'dornhoeschen.de',
     twitterDescription: summary,
     twitterImage: () => absolute(allLoops[0]?.poster ?? ''),
   })
@@ -26,7 +26,7 @@
 <template>
   <div class="page">
     <header class="header">
-      <h1 class="header__title">dornsloops</h1>
+      <h1 class="header__title">dornhoeschen.de</h1>
       <p class="header__subtitle">{{ loops.length }} Loops · {{ totalMinutes }} min</p>
     </header>
 

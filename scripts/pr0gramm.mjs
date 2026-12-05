@@ -47,7 +47,7 @@ async function apiGet(path, params) {
     url.searchParams.set(key, value)
   }
 
-  const res = await fetch(url, { headers: { 'User-Agent': 'dornsloops-ingest/1.0' } })
+  const res = await fetch(url, { headers: { 'User-Agent': 'dornhoeschen-ingest/1.0' } })
   if (!res.ok) {
     throw new Error(`${path} responded ${res.status}`)
   }

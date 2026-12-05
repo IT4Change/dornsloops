@@ -125,7 +125,7 @@ describe(readIdsFromFile, () => {
   let dir
 
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'dornsloops-'))
+    dir = await mkdtemp(join(tmpdir(), 'dornhoeschen-'))
   })
 
   afterEach(async () => {

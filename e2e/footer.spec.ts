@@ -16,7 +16,7 @@ test.describe('the footer', () => {
     await expect(link).toHaveText(version)
     await expect(link).toHaveAttribute(
       'href',
-      `https://github.com/IT4Change/dornsloops/releases/tag/${version}`,
+      `https://github.com/ulfgebhardt/dornhoeschen.de/releases/tag/${version}`,
     )
   })
 })

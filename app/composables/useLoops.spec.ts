@@ -260,7 +260,7 @@ describe('neighbours', () => {
 })
 
 describe('preferences', () => {
-  const STORAGE_KEY = 'dornsloops:prefs'
+  const STORAGE_KEY = 'dornhoeschen:prefs'
 
   it('starts at four fifths volume, unmuted', () => {
     expect(useLoops().prefs.value).toStrictEqual({ volume: 0.8, muted: false })

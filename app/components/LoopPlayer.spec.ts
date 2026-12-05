@@ -9,7 +9,7 @@ import LoopPlayer from './LoopPlayer.vue'
 import type { VueWrapper } from '@vue/test-utils'
 import type { MockInstance } from 'vitest'
 
-const STORAGE_KEY = 'dornsloops:prefs'
+const STORAGE_KEY = 'dornhoeschen:prefs'
 
 /**
  * What the browser decides rather than the component: how long the media is, whether it

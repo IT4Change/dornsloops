@@ -1,4 +1,4 @@
-# dornsloops
+# dornhoeschen.de
 
 Eine Wand aus kurzen Videoloops — die Sorte, die man im Hintergrund laufen lässt
 statt Musik. Die Videos werden vom Projekt selbst gehostet; die Quelle steht an

@@ -8,7 +8,7 @@ test.describe('the wall', () => {
     await page.goto('/')
 
     await expect(page.locator('.tile')).toHaveCount(LOOPS.length)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('dornsloops')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('dornhoeschen.de')
     await expect(page.locator('.header__subtitle')).toContainText(`${String(LOOPS.length)} Loops`)
   })
 

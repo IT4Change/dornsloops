@@ -20,14 +20,14 @@ describe('the footer', () => {
   it('links the live version to its release, where the changelog is', async () => {
     Object.assign(config, {
       version: '1.4.0',
-      releaseUrl: 'https://github.com/IT4Change/dornsloops/releases/tag/1.4.0',
+      releaseUrl: 'https://github.com/ulfgebhardt/dornhoeschen.de/releases/tag/1.4.0',
     })
     const wrapper = await mountSuspended(App)
     const link = wrapper.get('.footer__version a')
 
     expect(link.text()).toBe('1.4.0')
     expect(link.attributes()).toMatchObject({
-      href: 'https://github.com/IT4Change/dornsloops/releases/tag/1.4.0',
+      href: 'https://github.com/ulfgebhardt/dornhoeschen.de/releases/tag/1.4.0',
       target: '_blank',
       rel: 'noopener noreferrer',
     })

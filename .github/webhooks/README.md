@@ -124,7 +124,7 @@ apk add git nodejs npm nginx rsync webhook
 adduser -D -h /var/www/dornsloops dornsloops
 
 su -s /bin/sh dornsloops -c '
-  git clone https://github.com/IT4Change/dornsloops.git /var/www/dornsloops
+  git clone https://github.com/ulfgebhardt/dornhoeschen.de.git /var/www/dornsloops
   cd /var/www/dornsloops
   echo "NUXT_PUBLIC_SITE_URL=https://<host>" > .env
   sh .github/webhooks/deploy.sh
