@@ -4,7 +4,7 @@
 # no port forwarding): check for a newer release tag and deploy only then.
 # Meant for cron, e.g. every five minutes:
 #
-#   */5 * * * * /var/www/dornsloops/.github/webhooks/poll.sh >> /var/log/dornsloops-poll.log 2>&1
+#   */5 * * * * /var/www/dornhoeschen/.github/webhooks/poll.sh >> /var/log/dornhoeschen-poll.log 2>&1
 
 set -e
 
@@ -13,7 +13,7 @@ SCRIPT_DIR=$(dirname "$SCRIPT_PATH")
 PROJECT_ROOT=$(realpath "$SCRIPT_DIR/../..")
 
 # mkdir is atomic, so this keeps a long build from overlapping the next tick.
-LOCK_DIR="${TMPDIR:-/tmp}/dornsloops-deploy.lock"
+LOCK_DIR="${TMPDIR:-/tmp}/dornhoeschen-deploy.lock"
 
 cd "$PROJECT_ROOT"
 
