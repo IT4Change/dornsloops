@@ -38,8 +38,8 @@ jobs:
           #   contents      — the release commit, the tag and the GitHub release
           #   pull-requests — the release pull request and its `autorelease: pending`/`tagged`
           #                   labels; the issues API accepts either scope for a pull request
-          # No `issues`: the IT4Change installation of the app does not grant it, and asking for
-          # a permission the installation lacks fails the whole token request (422).
+          # No `issues`: the app does not grant it, and asking for a permission the installation
+          # lacks fails the whole token request (422).
           permission-contents: write
           permission-pull-requests: write
 

@@ -16,10 +16,12 @@ SCRIPT_DIR=$(dirname "$SCRIPT_PATH")
 PROJECT_ROOT=$(realpath "$SCRIPT_DIR/../..")
 
 # Where the published releases live. Override to serve from outside the checkout.
-RELEASES_DIR="${DORNSLOOPS_RELEASES:-$PROJECT_ROOT/releases}"
+# The DORNSLOOPS_* names are from before the rename and still honoured, so a host that
+# sets them keeps working until its configuration catches up.
+RELEASES_DIR="${DORNHOESCHEN_RELEASES:-${DORNSLOOPS_RELEASES:-$PROJECT_ROOT/releases}}"
 CURRENT_LINK="$RELEASES_DIR/current"
 # Older releases kept around for a quick rollback.
-KEEP="${DORNSLOOPS_KEEP:-3}"
+KEEP="${DORNHOESCHEN_KEEP:-${DORNSLOOPS_KEEP:-3}}"
 
 log () {
   echo "[$(date -u '+%Y-%m-%d %H:%M:%SZ')] $*"

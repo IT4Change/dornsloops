@@ -61,7 +61,7 @@ Zwei Details sind dabei nicht optional:
 * **`--checksum`.** Aus demselben Grund: rsync vergleicht sonst Größe und
   mtime und hielte jedes Video für geändert.
 
-Die letzten `DORNSLOOPS_KEEP` Releases (Default: 3) bleiben liegen. Ein
+Die letzten `DORNHOESCHEN_KEEP` Releases (Default: 3) bleiben liegen. Ein
 Rollback ist ein Symlink-Wechsel — `ls` nennt die verfügbaren Ziele:
 
 ```sh
@@ -74,18 +74,21 @@ relatives Ziel löst der Symlink gegen sein eigenes Verzeichnis auf, `ln -sfn
 releases/… releases/current` zeigt also ins Leere. Wer lieber relativ arbeitet,
 wechselt vorher hinein: `cd $RELEASES_DIR && ln -sfn 20260728113000-1.4.0 current`.
 
-| Variable               | Default                  | Bedeutung                          |
-|------------------------|--------------------------|------------------------------------|
-| `DORNSLOOPS_RELEASES`  | `$PROJECT_ROOT/releases` | Zielverzeichnis der Releases       |
-| `DORNSLOOPS_KEEP`      | `3`                      | Anzahl aufbewahrter alter Releases |
-| `NUXT_PUBLIC_SITE_URL` | –                        | Absolute Basis-URL für Link-Vorschauen |
+| Variable                | Default                  | Bedeutung                              |
+|-------------------------|--------------------------|----------------------------------------|
+| `DORNHOESCHEN_RELEASES` | `$PROJECT_ROOT/releases` | Zielverzeichnis der Releases           |
+| `DORNHOESCHEN_KEEP`     | `3`                      | Anzahl aufbewahrter alter Releases     |
+| `NUXT_PUBLIC_SITE_URL`  | –                        | Absolute Basis-URL für Link-Vorschauen |
+
+Die früheren Namen `DORNSLOOPS_RELEASES` und `DORNSLOOPS_KEEP` gelten weiter,
+wenn die neuen nicht gesetzt sind.
 
 `NUXT_PUBLIC_SITE_URL` wird zur Build-Zeit in die Seiten gebacken (Open Graph
 braucht absolute URLs für Vorschaubild und Video). Am einfachsten als `.env` im
 Projekt-Checkout, die Nuxt beim Build automatisch liest:
 
 ```sh
-echo 'NUXT_PUBLIC_SITE_URL=https://<host>' > /var/www/dornsloops/.env
+echo 'NUXT_PUBLIC_SITE_URL=https://dornhoeschen.de' > /var/www/dornhoeschen/.env
 ```
 
 Fehlt sie, deployt `deploy.sh` trotzdem, warnt aber — die Link-Vorschau bleibt
@@ -109,7 +112,7 @@ dem Dependency-Baum aus, und ein Release löst das automatisch aus.
 Der Checkout darf außerdem **nicht unterhalb von `/root`** liegen. Das
 Verzeichnis ist `0700`, der `nginx`-User kommt nicht hindurch und jeder Request
 endet in `stat() … (13: Permission denied)`. Alle Verzeichnisebenen bis zum
-Release brauchen `x`-Recht für nginx — `/var/www/dornsloops` erfüllt das.
+Release brauchen `x`-Recht für nginx — `/var/www/dornhoeschen` erfüllt das.
 
 ## Setup auf Alpine
 
@@ -121,28 +124,28 @@ Getestet gegen Alpine 3.23 (nodejs 24, nginx 1.28, webhook 2.8). `npm` und
 apk add git nodejs npm nginx rsync webhook
 
 # Dedizierter User — der Build läuft nicht als root
-adduser -D -h /var/www/dornsloops dornsloops
+adduser -D -h /var/www/dornhoeschen dornhoeschen
 
-su -s /bin/sh dornsloops -c '
-  git clone https://github.com/ulfgebhardt/dornhoeschen.de.git /var/www/dornsloops
-  cd /var/www/dornsloops
+su -s /bin/sh dornhoeschen -c '
+  git clone https://github.com/ulfgebhardt/dornhoeschen.de.git /var/www/dornhoeschen
+  cd /var/www/dornhoeschen
   echo "NUXT_PUBLIC_SITE_URL=https://<host>" > .env
   sh .github/webhooks/deploy.sh
 '
 
 # nginx-vhost
-cp /var/www/dornsloops/.github/webhooks/nginx.conf.template \
-   /etc/nginx/http.d/dornsloops.conf
-vi /etc/nginx/http.d/dornsloops.conf   # $HOST und $RELEASES_DIR ersetzen
+cp /var/www/dornhoeschen/.github/webhooks/nginx.conf.template \
+   /etc/nginx/http.d/dornhoeschen.conf
+vi /etc/nginx/http.d/dornhoeschen.conf   # $HOST und $RELEASES_DIR ersetzen
 nginx -t && rc-service nginx restart && rc-update add nginx default
 
 # webhook-Service
-cp /var/www/dornsloops/.github/webhooks/webhook.template /etc/init.d/webhook
+cp /var/www/dornhoeschen/.github/webhooks/webhook.template /etc/init.d/webhook
 vi /etc/init.d/webhook                 # $PROJECT_ROOT und $DEPLOY_USER ersetzen
 chmod +x /etc/init.d/webhook
 
-su -s /bin/sh dornsloops -c '
-  cd /var/www/dornsloops
+su -s /bin/sh dornhoeschen -c '
+  cd /var/www/dornhoeschen
   cp .github/webhooks/hooks.json.template .github/webhooks/hooks.json
   chmod 600 .github/webhooks/hooks.json
   vi .github/webhooks/hooks.json       # $PROJECT_ROOT und Secret ersetzen
@@ -163,11 +166,11 @@ komplett:
 
 ```sh
 apk add git nodejs npm nginx rsync   # ohne webhook
-su -s /bin/sh dornsloops -c 'crontab -e'
+su -s /bin/sh dornhoeschen -c 'crontab -e'
 ```
 
 ```cron
-*/5 * * * * /var/www/dornsloops/.github/webhooks/poll.sh >> /var/log/dornsloops-poll.log 2>&1
+*/5 * * * * /var/www/dornhoeschen/.github/webhooks/poll.sh >> /var/log/dornhoeschen-poll.log 2>&1
 ```
 
 `poll.sh` vergleicht das neueste Release-Tag auf `origin/master` mit dem
